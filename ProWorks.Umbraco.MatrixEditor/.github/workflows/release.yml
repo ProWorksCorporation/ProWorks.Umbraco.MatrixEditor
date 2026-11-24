@@ -1,0 +1,84 @@
+# Publishes to nuget.org when a GitHub release is published.
+# Tag the release v1.2.3; the package version is taken from the tag.
+#
+# Authentication, either:
+#   - Trusted publishing (recommended): add a policy on nuget.org for this repo and workflow file
+#     (release.yml), owned by the ProWorks organization, and set the NUGET_USER secret to the
+#     nuget.org username (profile name, not email) of an organization member.
+#   - API key: set the NUGET_API_KEY secret. When it is set, trusted publishing is skipped.
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # needed for trusted publishing
+    env:
+      NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version from tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Tag '$GITHUB_REF_NAME' is not a version like v1.2.3" >&2
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            src/ProWorks.Umbraco.MatrixEditor/Client/package-lock.json
+            tests/ProWorks.Umbraco.MatrixEditor.Client.Tests/package-lock.json
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build backoffice UI
+        working-directory: src/ProWorks.Umbraco.MatrixEditor/Client
+        run: |
+          npm ci
+          npm run build
+
+      - name: Unit tests
+        run: dotnet test tests/ProWorks.Umbraco.MatrixEditor.Tests.Unit -c Release
+
+      - name: Client tests
+        working-directory: tests/ProWorks.Umbraco.MatrixEditor.Client.Tests
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm test
+
+      - name: Pack
+        run: dotnet pack src/ProWorks.Umbraco.MatrixEditor/ProWorks.Umbraco.MatrixEditor.csproj -c Release -p:Version=$VERSION -o artifacts
+
+      - name: NuGet login (trusted publishing)
+        if: env.NUGET_API_KEY == ''
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Push to nuget.org
+        env:
+          PUSH_KEY: ${{ steps.login.outputs.NUGET_API_KEY || secrets.NUGET_API_KEY }}
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key "$PUSH_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nupkg
+          path: artifacts/*.nupkg

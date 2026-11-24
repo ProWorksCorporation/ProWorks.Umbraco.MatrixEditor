@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../tests/ProWorks.Umbraco.MatrixEditor.Tests.Unit/ProWorks.Umbraco.MatrixEditor.Tests.Unit.csproj" />
+  <Project Path="ProWorks.Umbraco.MatrixEditor.Web/ProWorks.Umbraco.MatrixEditor.Web.csproj" />
+  <Project Path="ProWorks.Umbraco.MatrixEditor/ProWorks.Umbraco.MatrixEditor.csproj" />
+</Solution>

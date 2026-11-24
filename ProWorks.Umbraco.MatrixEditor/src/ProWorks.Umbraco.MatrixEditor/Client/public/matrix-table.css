@@ -1,0 +1,240 @@
+/*
+  Default styles for <matrix-table>. Override the custom properties, or set include-styles="false"
+  on the tag helper and copy this file into your own CSS.
+*/
+.matrix-table {
+  --matrix-border: #d8d7d9;
+  --matrix-header-bg: #f3f3f5;
+  --matrix-highlight-bg: #fff6d6;
+  --matrix-highlight-border: #f5c142;
+  --matrix-badge-bg: #1b264f;
+  --matrix-badge-color: #fff;
+  --matrix-yes: #1a7f37;
+  --matrix-no: #9a9a9a;
+  --matrix-padding: 0.5rem 0.75rem;
+  margin: 1.5rem 0;
+  /* Stack based on the space the table actually gets (sidebar, grid column), not the window width. */
+  container: matrix-table / inline-size;
+}
+
+.matrix-table__scroll {
+  overflow-x: auto;
+}
+
+.matrix-table__scroll:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.matrix-table__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.matrix-table__caption {
+  caption-side: top;
+  text-align: start;
+  font-weight: 700;
+  font-size: 1.125em;
+  padding-bottom: 0.5rem;
+}
+
+.matrix-table__table th,
+.matrix-table__table td {
+  padding: var(--matrix-padding);
+  border: 1px solid var(--matrix-border);
+  vertical-align: top;
+  text-align: start;
+}
+
+.matrix-table__table thead th,
+.matrix-table__row-label {
+  background: var(--matrix-header-bg);
+  font-weight: 700;
+}
+
+.matrix-table__corner {
+  border-top-color: transparent !important;
+  border-left-color: transparent !important;
+  background: transparent;
+}
+
+.matrix-table__col--center {
+  text-align: center !important;
+}
+
+.matrix-table__col--end {
+  text-align: end !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.matrix-table__col--highlight {
+  background: var(--matrix-highlight-bg) !important;
+  border-left: 2px solid var(--matrix-highlight-border) !important;
+  border-right: 2px solid var(--matrix-highlight-border) !important;
+}
+
+.matrix-table__badge {
+  display: inline-block;
+  margin-inline-start: 0.25rem;
+  padding: 0.1em 0.5em;
+  border-radius: 999px;
+  font-size: 0.75em;
+  font-weight: 700;
+  vertical-align: middle;
+  background: var(--matrix-badge-bg);
+  color: var(--matrix-badge-color);
+}
+
+.matrix-table__mark {
+  font-weight: 700;
+}
+
+.matrix-table__mark--yes {
+  color: var(--matrix-yes);
+}
+
+.matrix-table__mark--no {
+  color: var(--matrix-no);
+}
+
+.matrix-table__footnote {
+  margin-top: 0.5rem;
+  font-size: 0.875em;
+}
+
+.matrix-table__sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+  Stack rows as cards when the table's container is narrow. Roles on the markup keep it announced as a table.
+  Browsers without container query support fall back to the window width (media query below).
+*/
+@container matrix-table (max-width: 40em) {
+  .matrix-table--stack .matrix-table__table,
+  .matrix-table--stack tbody,
+  .matrix-table--stack tr,
+  .matrix-table--stack th,
+  .matrix-table--stack td {
+    display: block;
+  }
+
+  .matrix-table--stack thead tr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .matrix-table--stack caption {
+    display: block;
+  }
+
+  .matrix-table--stack tbody tr {
+    border: 1px solid var(--matrix-border);
+    margin-bottom: 0.75rem;
+  }
+
+  .matrix-table--stack tbody th,
+  .matrix-table--stack tbody td {
+    border: 0;
+    border-bottom: 1px solid var(--matrix-border);
+    text-align: start !important;
+  }
+
+  /* Skip empty cells so cards stay short. */
+  .matrix-table--stack tbody td:empty {
+    display: none;
+  }
+
+  .matrix-table--stack tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .matrix-table--stack td[data-label] {
+    display: grid;
+    grid-template-columns: minmax(6rem, 40%) 1fr;
+    gap: 0.75rem;
+  }
+
+  .matrix-table--stack td[data-label]::before {
+    content: attr(data-label);
+    font-weight: 700;
+  }
+
+  .matrix-table--stack .matrix-table__col--highlight {
+    border-left: 0 !important;
+    border-right: 0 !important;
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 40em) {
+    .matrix-table--stack .matrix-table__table,
+    .matrix-table--stack tbody,
+    .matrix-table--stack tr,
+    .matrix-table--stack th,
+    .matrix-table--stack td {
+      display: block;
+    }
+
+    .matrix-table--stack thead tr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    .matrix-table--stack caption {
+      display: block;
+    }
+
+    .matrix-table--stack tbody tr {
+      border: 1px solid var(--matrix-border);
+      margin-bottom: 0.75rem;
+    }
+
+    .matrix-table--stack tbody th,
+    .matrix-table--stack tbody td {
+      border: 0;
+      border-bottom: 1px solid var(--matrix-border);
+      text-align: start !important;
+    }
+
+    /* Skip empty cells so cards stay short. */
+    .matrix-table--stack tbody td:empty {
+      display: none;
+    }
+
+    .matrix-table--stack tbody td:last-child {
+      border-bottom: 0;
+    }
+
+    .matrix-table--stack td[data-label] {
+      display: grid;
+      grid-template-columns: minmax(6rem, 40%) 1fr;
+      gap: 0.75rem;
+    }
+
+    .matrix-table--stack td[data-label]::before {
+      content: attr(data-label);
+      font-weight: 700;
+    }
+
+    .matrix-table--stack .matrix-table__col--highlight {
+      border-left: 0 !important;
+      border-right: 0 !important;
+    }
+  }
+}

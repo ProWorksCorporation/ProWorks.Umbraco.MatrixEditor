@@ -1,0 +1,14 @@
+{
+  "id": "ProWorks.Umbraco.MatrixEditor",
+  "name": "ProWorks.Umbraco.MatrixEditor",
+  "version": "1.0.0",
+  "allowTelemetry": true,
+  "extensions": [
+    {
+      "name": "ProWorks Umbraco Matrix Editor Bundle",
+      "alias": "ProWorks.Umbraco.MatrixEditor.Bundle",
+      "type": "bundle",
+      "js": "/App_Plugins/ProWorks.Umbraco.MatrixEditor/umbraco-matrix-editor.js"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://marketplace.umbraco.com/umbraco-marketplace-schema.json",
+  "Title": "ProWorks Umbraco Matrix Editor",
+  "Description": "A table property editor with typed columns (text, number, currency, checkbox, date, dropdown, link), paste from Excel or Google Sheets, spreadsheet-style keyboard navigation, server-side validation, search indexing, and an accessible table tag helper that stacks into cards on narrow screens.",
+  "Category": "Editor Tools",
+  "AlternateCategory": "Developer Tools",
+  "PackageType": "Package",
+  "AuthorDetails": {
+    "Name": "ProWorks Corporation",
+    "Description": "ProWorks Corporation is an Umbraco Platinum Partner and Contributing Partner with a long-standing commitment to the Umbraco community. As a web design and development agency, ProWorks helps bridge the gap between marketing and IT teams, and delivers creative solutions to complex challenges.",
+    "Url": "https://www.proworks.com/",
+    "ImageUrl": "https://github.com/ProWorksCorporation.png",
+    "Contributors": [],
+    "SyncContributorsFromRepository": false
+  },
+  "Screenshots": [
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor/main/images/editor.png",
+      "Caption": "Typed cells in the backoffice, with validation and row tools"
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor/main/images/columns.png",
+      "Caption": "Columns are defined on the data type: type, required, highlight, alignment and more"
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor/main/images/frontend.png",
+      "Caption": "The matrix-table tag helper renders an accessible table"
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor/main/images/mobile.png",
+      "Caption": "Rows stack into labelled cards when space is narrow"
+    }
+  ],
+  "LicenseTypes": ["Free"],
+  "LookingForContributors": false,
+  "LookingForMaintainer": false,
+  "DocumentationUrl": "https://github.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor/blob/main/README.md",
+  "DiscussionForumUrl": "https://github.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor/issues",
+  "IssueTrackerUrl": "https://github.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor/issues",
+  "Tags": ["table", "matrix", "property editor", "spreadsheet", "accessibility", "block list"]
+}

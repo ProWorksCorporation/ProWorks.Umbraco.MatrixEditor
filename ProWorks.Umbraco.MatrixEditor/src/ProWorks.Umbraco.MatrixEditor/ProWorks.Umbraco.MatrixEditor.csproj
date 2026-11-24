@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>ProWorks.Umbraco.MatrixEditor</PackageId>
+    <Product>ProWorks.Umbraco.MatrixEditor</Product>
+    <Title>ProWorks Umbraco Matrix Editor</Title>
+    <!-- The release workflow overrides this from the Git tag (v1.2.3 -> 1.2.3). -->
+    <Version>1.0.0</Version>
+    <Authors>ProWorks.Umbraco.MatrixEditor contributors</Authors>
+    <Company>ProWorks Corporation</Company>
+    <Copyright>Copyright © 2026 ProWorks Corporation</Copyright>
+    <Description>A table property editor for Umbraco CMS (v17+): typed columns (text, number, currency, checkbox, date, dropdown, link), paste from Excel or Google Sheets, keyboard navigation, server-side validation, search indexing and an accessible table tag helper that stacks into cards on narrow screens.</Description>
+    <PackageReleaseNotes>Supports Umbraco CMS 17 and 18.
+
+- First release: typed columns, spreadsheet paste and keyboard navigation, row and column management, caption and footnote, browser and server validation, Examine indexing, block label filter, collection view summary, Delivery API output and the matrix-table tag helper.
+
+Full release notes: https://github.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor/releases</PackageReleaseNotes>
+    <PackageProjectUrl>https://github.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>umbraco-marketplace umbraco-package property-editor matrix table spreadsheet</PackageTags>
+    <RepositoryUrl>https://github.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>matrix-editor-icon.png</PackageIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- One build supports Umbraco 17 and 18 (both tested). Raise the upper bound once a new major is tested. -->
+    <PackageReference Include="Umbraco.Cms.Core" Version="[17.0.0, 19.0.0)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Remove="Client\**" />
+    <None Remove="Client\**" />
+    <None Include="Client\public\umbraco-package.json" Pack="false" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\images\matrix-editor-icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <!-- The backoffice bundle is built by Vite (Client) and not committed. Stop a pack that would ship without it. -->
+  <Target Name="EnsureClientBuilt" BeforeTargets="GenerateNuspec">
+    <Error Condition="!Exists('wwwroot\App_Plugins\ProWorks.Umbraco.MatrixEditor\umbraco-package.json')"
+           Text="The backoffice bundle is missing. Run 'npm ci' and 'npm run build' in the Client folder before packing." />
+  </Target>
+</Project>

@@ -1,0 +1,17 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@using ProWorks.Umbraco.MatrixEditor.Models
+@addTagHelper *, ProWorks.Umbraco.MatrixEditor
+@{ Layout = null; }
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@Model.Name</title>
+</head>
+<body style="font-family: system-ui, sans-serif; max-width: 56rem; margin: 2rem auto; padding: 0 1rem; color: #1f2430">
+  <h1>@Model.Name</h1>
+  <matrix-table matrix="@(Model.Value<Matrix>("prices"))" date-format="d MMM yyyy" />
+  <matrix-table matrix="@(Model.Value<Matrix>("plans"))" highlight-label="Most popular" />
+</body>
+</html>
