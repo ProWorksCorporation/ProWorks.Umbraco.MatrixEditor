@@ -42,9 +42,19 @@ Full release notes: https://github.com/ProWorksCorporation/ProWorks.Umbraco.Matr
     <Content Remove="Client\**" />
     <None Remove="Client\**" />
     <None Include="Client\public\umbraco-package.json" Pack="false" />
-    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="$(IntermediateOutputPath)README.md" Pack="true" PackagePath="\" />
     <None Include="..\..\images\matrix-editor-icon.png" Pack="true" PackagePath="\" />
   </ItemGroup>
+
+  <!-- nuget.org can't resolve the README's relative image paths, so the packed copy uses absolute GitHub URLs. -->
+  <Target Name="PrepareNuGetReadme" BeforeTargets="GenerateNuspec">
+    <PropertyGroup>
+      <ReadmeImageBase>https://raw.githubusercontent.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor/main/images/</ReadmeImageBase>
+      <ReadmeText>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\..\README.md'))</ReadmeText>
+      <ReadmeText>$(ReadmeText.Replace('](images/', ']($(ReadmeImageBase)').Replace('src="images/', 'src="$(ReadmeImageBase)'))</ReadmeText>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(IntermediateOutputPath)README.md" Lines="$([MSBuild]::Escape($(ReadmeText)))" Overwrite="true" />
+  </Target>
 
   <!-- The backoffice bundle is built by Vite (Client) and not committed. Stop a pack that would ship without it. -->
   <Target Name="EnsureClientBuilt" BeforeTargets="GenerateNuspec">

@@ -8,9 +8,9 @@ A table property editor with typed columns, spreadsheet-style editing and access
 
 Supports Umbraco 17 and 18 (tested on 17.7.1 and 18.2.1).
 
-![Editing a matrix in the backoffice](https://raw.githubusercontent.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor/main/images/editor.png)
+![Editing a matrix in the backoffice](images/editor.png)
 
-![The matrix-table tag helper output](https://raw.githubusercontent.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor/main/images/frontend.png)
+![The matrix-table tag helper output](images/frontend.png)
 
 - **Typed columns:** text, multi-line text, number, currency, checkbox, date, dropdown and link, each with required, placeholder, default, alignment and highlight options.
 - **Spreadsheet-style editing:** paste a range from Excel or Google Sheets, move between cells with the arrow keys, and duplicate, insert, remove and drag-reorder rows. Editors can also add their own columns and row labels.
@@ -25,7 +25,7 @@ dotnet add package ProWorks.Umbraco.MatrixEditor
 
 Create a data type in **Settings > Data Types** and pick **Matrix**, then define its columns:
 
-![Defining columns on the data type](https://raw.githubusercontent.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor/main/images/columns.png)
+![Defining columns on the data type](images/columns.png)
 
 ## Data type settings
 
@@ -87,7 +87,7 @@ Create a data type in **Settings > Data Types** and pick **Matrix**, then define
 
 On narrow screens, or in a narrow column, each row becomes a labelled card:
 
-<img src="https://raw.githubusercontent.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor/main/images/mobile.png" alt="Rows stacked as cards on a phone" width="320">
+<img src="images/mobile.png" alt="Rows stacked as cards on a phone" width="320">
 
 The stylesheet uses CSS custom properties (`--matrix-border`, `--matrix-header-bg`, `--matrix-highlight-bg`, `--matrix-badge-bg` and others) so you can theme it without replacing it.
 
