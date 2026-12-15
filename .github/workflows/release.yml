@@ -1,5 +1,5 @@
 # Publishes to nuget.org when a GitHub release is published.
-# Tag the release v1.2.3; the package version is taken from the tag.
+# Tag the release release-17.0.1 (or v17.0.1); the package and backoffice versions are taken from the tag.
 #
 # Authentication, either:
 #   - Trusted publishing (recommended): add a policy on nuget.org for this repo and workflow file
@@ -28,9 +28,10 @@ jobs:
 
       - name: Read version from tag
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${GITHUB_REF_NAME#release-}"
+          VERSION="${VERSION#v}"
           if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
-            echo "Tag '$GITHUB_REF_NAME' is not a version like v1.2.3" >&2
+            echo "Tag '$GITHUB_REF_NAME' is not a version like release-17.0.1 or v17.0.1" >&2
             exit 1
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
@@ -46,6 +47,18 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+
+      - name: Set backoffice version
+        working-directory: src/ProWorks.Umbraco.MatrixEditor/Client
+        run: |
+          node -e '
+            const fs = require("fs");
+            const file = "public/umbraco-package.json";
+            const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
+            manifest.version = process.env.VERSION;
+            fs.writeFileSync(file, JSON.stringify(manifest, null, 2) + "\n");
+          '
+          grep '"version"' public/umbraco-package.json
 
       - name: Build backoffice UI
         working-directory: src/ProWorks.Umbraco.MatrixEditor/Client

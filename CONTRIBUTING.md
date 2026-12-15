@@ -72,8 +72,13 @@ The client tests import the real sources from `src/ProWorks.Umbraco.MatrixEditor
 
 ## Releasing (maintainers)
 
-1. Update `PackageReleaseNotes` in `src/ProWorks.Umbraco.MatrixEditor/ProWorks.Umbraco.MatrixEditor.csproj` and the version in `Client/public/umbraco-package.json`.
-2. Create a GitHub release with a tag like `v1.0.1`. The Release workflow runs the tests, packs the package with the version from the tag and pushes it to nuget.org.
-3. The Umbraco Marketplace picks up the new version automatically.
+Versions follow Umbraco: the major version matches the lowest supported Umbraco major (17.x supports Umbraco 17 and 18).
+
+1. Update `PackageReleaseNotes` in `src/ProWorks.Umbraco.MatrixEditor/ProWorks.Umbraco.MatrixEditor.csproj` and merge to `main`.
+2. Tag `main` and push the tag, for example `git tag release-17.0.1` and `git push origin release-17.0.1` (`v17.0.1` also works).
+3. Create a GitHub release from the tag. The Release workflow runs the tests, sets the version from the tag (in both the NuGet package and the backoffice `umbraco-package.json`), packs the package and pushes it to nuget.org.
+4. The Umbraco Marketplace picks up the new version within a day. To check sooner, validate and sync the package at https://marketplace.umbraco.com/validate.
+
+nuget.org versions can't be replaced. If in doubt, release a prerelease first, such as `release-17.0.1-rc.1`.
 
 Supported Umbraco versions come from the `Umbraco.Cms.Core` range in the package project (currently 17 and 18). Raise the upper bound only after testing on the new major.

@@ -87,7 +87,7 @@ Create a data type in **Settings > Data Types** and pick **Matrix**, then define
 
 On narrow screens, or in a narrow column, each row becomes a labelled card:
 
-<img src="images/mobile.png" alt="Rows stacked as cards on a phone" width="320">
+![Rows stacked as cards on a phone](images/mobile-readme.png)
 
 The stylesheet uses CSS custom properties (`--matrix-border`, `--matrix-header-bg`, `--matrix-highlight-bg`, `--matrix-badge-bg` and others) so you can theme it without replacing it.
 
@@ -147,6 +147,6 @@ The repository includes a sample Umbraco site with demo content, .NET unit tests
 
 Issues and pull requests are welcome at [github.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor](https://github.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor/issues).
 
-## Licence
+## License
 
 [MIT](LICENSE). Built by [ProWorks](https://www.proworks.com). Inspired by the Umbraco 7 MatrixPropEditor by Tim Geyssens; no code from it is reused.

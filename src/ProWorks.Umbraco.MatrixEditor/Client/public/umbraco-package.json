@@ -1,7 +1,7 @@
 {
   "id": "ProWorks.Umbraco.MatrixEditor",
   "name": "ProWorks.Umbraco.MatrixEditor",
-  "version": "1.0.0",
+  "version": "17.0.0",
   "allowTelemetry": true,
   "extensions": [
     {

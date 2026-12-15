@@ -12,9 +12,10 @@
     <PackageId>ProWorks.Umbraco.MatrixEditor</PackageId>
     <Product>ProWorks.Umbraco.MatrixEditor</Product>
     <Title>ProWorks Umbraco Matrix Editor</Title>
-    <!-- The release workflow overrides this from the Git tag (v1.2.3 -> 1.2.3). -->
-    <Version>1.0.0</Version>
-    <Authors>ProWorks.Umbraco.MatrixEditor contributors</Authors>
+    <!-- Versioned with Umbraco: the major matches the lowest supported Umbraco major.
+         The release workflow overrides this from the Git tag (release-17.0.1 or v17.0.1 -> 17.0.1). -->
+    <Version>17.0.0</Version>
+    <Authors>ProWorks Corporation</Authors>
     <Company>ProWorks Corporation</Company>
     <Copyright>Copyright © 2026 ProWorks Corporation</Copyright>
     <Description>A table property editor for Umbraco CMS (v17+): typed columns (text, number, currency, checkbox, date, dropdown, link), paste from Excel or Google Sheets, keyboard navigation, server-side validation, search indexing and an accessible table tag helper that stacks into cards on narrow screens.</Description>
@@ -46,12 +47,15 @@ Full release notes: https://github.com/ProWorksCorporation/ProWorks.Umbraco.Matr
     <None Include="..\..\images\matrix-editor-icon.png" Pack="true" PackagePath="\" />
   </ItemGroup>
 
-  <!-- nuget.org can't resolve the README's relative image paths, so the packed copy uses absolute GitHub URLs. -->
+  <!-- nuget.org (and the Marketplace, which shows the packed README) can't resolve the README's relative
+       image paths and file links, so the packed copy uses absolute GitHub URLs. -->
   <Target Name="PrepareNuGetReadme" BeforeTargets="GenerateNuspec">
     <PropertyGroup>
       <ReadmeImageBase>https://raw.githubusercontent.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor/main/images/</ReadmeImageBase>
       <ReadmeText>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\..\README.md'))</ReadmeText>
+      <ReadmeRepoBase>https://github.com/ProWorksCorporation/ProWorks.Umbraco.MatrixEditor/blob/main/</ReadmeRepoBase>
       <ReadmeText>$(ReadmeText.Replace('](images/', ']($(ReadmeImageBase)').Replace('src="images/', 'src="$(ReadmeImageBase)'))</ReadmeText>
+      <ReadmeText>$(ReadmeText.Replace('](CONTRIBUTING.md)', ']($(ReadmeRepoBase)CONTRIBUTING.md)').Replace('](LICENSE)', ']($(ReadmeRepoBase)LICENSE)'))</ReadmeText>
     </PropertyGroup>
     <WriteLinesToFile File="$(IntermediateOutputPath)README.md" Lines="$([MSBuild]::Escape($(ReadmeText)))" Overwrite="true" />
   </Target>
